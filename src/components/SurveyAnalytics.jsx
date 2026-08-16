@@ -11,8 +11,8 @@ export const SurveyAnalytics = ({ filteredFeedbacks, selectedDept, selectedDay }
   const reportRef = useRef(null);
   const [generatingPdf, setGeneratingPdf] = useState(false);
 
-  // Compute rating metrics for Q1 through Q6
-  const questionKeys = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6'];
+  // Compute rating metrics for Q1 through Q5
+  const questionKeys = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5'];
   const ratingCategories = ['Excellent', 'Very Good', 'Good', 'Average', 'Poor'];
 
   const analyticsData = questionKeys.map((qKey, qIndex) => {
@@ -138,7 +138,7 @@ export const SurveyAnalytics = ({ filteredFeedbacks, selectedDept, selectedDay }
             <span>Survey Analytics & Bar Graph Conversion</span>
           </h2>
           <p className="text-xs text-amber-100 mt-0.5">
-            Generates statistical bar graphs across standard feedback questions (Q1 - Q6)
+            Generates statistical bar graphs across standard feedback questions (Q1 - Q5)
           </p>
         </div>
 

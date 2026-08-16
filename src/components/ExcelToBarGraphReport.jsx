@@ -21,14 +21,13 @@ export const ExcelToBarGraphReport = ({ filteredFeedbacks, selectedDept, selecte
   const [isProcessing, setIsProcessing] = useState(false);
   const chartGridRef = useRef(null);
 
-  // 6 target survey questions
+  // 5 target survey questions
   const questionsList = [
     { code: 'Q1', title: 'Opinion about overall session' },
     { code: 'Q2', title: 'Clarity in the speech' },
     { code: 'Q3', title: "Speaker's interaction with the students" },
-    { code: 'Q4', title: 'Did the session deliver the information you expected to receive' },
-    { code: 'Q5', title: 'Was the subject matter presented effectively' },
-    { code: 'Q6', title: "Rate the speaker's knowledge" }
+    { code: 'Q4', title: 'Was the session informative and clear?' },
+    { code: 'Q5', title: 'Did the session meet your expectations?' }
   ];
 
   // Default response categories matching Matplotlib screenshot
@@ -72,7 +71,7 @@ export const ExcelToBarGraphReport = ({ filteredFeedbacks, selectedDept, selecte
     setFileName('');
   };
 
-  // Process rows into counts & percentages for Q1-Q6
+  // Process rows into counts & percentages for Q1-Q5
   const chartData = useMemo(() => {
     const sourceRows = parsedData || filteredFeedbacks || [];
 
